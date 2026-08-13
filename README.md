@@ -133,7 +133,7 @@ A GET request is used when a user wants to retrieve or view information from a w
 
 ## Controllers
 
-`Controllers.png`
+![Controllers](screenshots/Controllers.png)
 
 **Purpose of Controllers**
 
@@ -199,7 +199,6 @@ The master layout defines the overall HTML structure that all pages share:
 `layout3.png`
 
 ---
-
 ## Laravel Folder Structure
 
 **Purpose of the Laravel Folders**
@@ -307,7 +306,7 @@ Moving forward, I feel confident building more complex Laravel applications. The
 
 ## Architecture Diagram
 
-`architecturediagram.png`
+![ArchitecturedDiagram](screenshots/architecturediagram.png)
 
 ## References
 
