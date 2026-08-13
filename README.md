@@ -316,6 +316,9 @@ Moving forward, I feel confident building more complex Laravel applications. The
 
 ![ArchitecturedDiagram](screenshots/architecturediagram.png.png)
 
+## Linkedin Post Published
+https://www.linkedin.com/feed/update/urn:li:share:7493721586693230592/
+
 ## References
 
 - Laravel Documentation. (n.d.). *Routing*. https://laravel.com/docs/routing
