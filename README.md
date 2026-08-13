@@ -62,6 +62,18 @@ MVC (Model-View-Controller) is a software architectural pattern that separates a
 - **View** – Handles the presentation layer (what the user sees)
 - **Controller** – Acts as an intermediary between Model and View (handles requests, processes data, returns responses)
 
+### Why Laravel Uses MVC
+
+Laravel uses the MVC (Model-View-Controller) architecture to keep different parts of an application organized. Each part has its own responsibility: Models handle data, Views handle what the user sees, and Controllers handle the application's logic and connect the Models and Views. This makes Laravel applications easier to develop and manage.
+
+### Advantages of MVC in Software Development
+**Better organization** – Separates the application's data, design, and logic.
+**Easier to maintain** – Changes in one part of the application are less likely to affect the others.
+**Code reuse** – Developers can reuse models, controllers, and views when needed.
+**Easier teamwork** – Different developers can work on different parts of the application at the same time.
+**Easier debugging** – Since the code is separated into different sections, it is easier to find and fix problems.
+**Scalable** – The structure makes it easier to add new features as the application grows.
+
 ### Request Flow Diagram
 
 ```
@@ -83,51 +95,25 @@ CompanyController
 Client (Browser)
 ```
 
-### How the Request Lifecycle Works in Laravel
-
-1. A user visits a URL in their browser (e.g., `/about`)
-2. The browser sends an HTTP GET request to the Laravel application
-3. Laravel's routing system (`routes/web.php`) matches the URL to a route definition
-4. The route directs the request to the appropriate controller method (`CompanyController::about`)
-5. The controller method processes the request (if needed, fetches data from a Model) and returns a View
-6. Laravel's Blade engine renders the view into HTML
-7. The HTML response is sent back to the browser
-8. The browser renders the page for the user
-
-### Why Separation of Concerns Matters
-
-Separation of concerns keeps each layer of the application focused on a single responsibility:
-
-- **Routes** define the URL structure — they don't contain business logic
-- **Controllers** handle request logic — they don't contain HTML
-- **Views** handle presentation — they don't contain database queries
-- **Models** handle data — they don't know about HTTP requests
-
-This separation makes applications:
-- **Easier to maintain** — changes in one layer don't affect others
-- **Easier to test** — each component can be tested independently
-- **More scalable** — multiple developers can work on different layers simultaneously
-- **More reusable** — views and controllers can be reused across different parts of the application
-
 ---
 
 ## Laravel Routing
 
-### File: `routes/web.php`
+`routesweb.png`
 
-```php
-<?php
+**What is Routing?**
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CompanyController;
+Routing in Laravel is the process of connecting a URL to a specific action or page. It tells Laravel what to do when a user visits a certain address. For example, a route can direct /home to the home() method in a controller.
 
-Route::get('/', [CompanyController::class, 'home'])->name('home');
-Route::get('/about', [CompanyController::class, 'about'])->name('about');
-Route::get('/services', [CompanyController::class, 'services'])->name('services');
-Route::get('/contact', [CompanyController::class, 'contact'])->name('contact');
-```
+**Named Routes**
 
-### Explanation
+Named routes allow you to give a route a specific name so you can easily refer to it elsewhere in the application. Instead of repeatedly typing the URL, you can use the route's name when creating links or redirects.
+
+**GET Requests**
+
+A GET request is used when a user wants to retrieve or view information from a website. In Laravel, Route::get() is commonly used for pages such as the homepage, about page, or contact page.
+
+### Route Definitions
 
 - **`Route::get()`** – Defines a route that responds to HTTP GET requests
 - **First argument** (`'/'`, `'/about'`, etc.) – The URL path the route matches
@@ -147,40 +133,20 @@ Route::get('/contact', [CompanyController::class, 'contact'])->name('contact');
 
 ## Controllers
 
-### File: `app/Http/Controllers/CompanyController.php`
+`Controllers.png`
 
-```php
-<?php
+**Purpose of Controllers**
 
-namespace App\Http\Controllers;
+Controllers are used to handle what happens when a user interacts with a Laravel website. They receive the request from a route, process what is needed, and then return the correct page or response. For example, the CompanyController can tell Laravel which page to show when a user visits a certain URL.
 
-use Illuminate\Http\Request;
+**Benefits of Controllers**
+**Keeps the code organized** – It separates the application logic from the page design.
+**Makes the project easier to understand** – Related functions can be grouped together in one controller.
+**Saves time** – Instead of writing the same logic repeatedly, controller methods can be reused.
+**Connects different parts of Laravel** – Controllers can work with routes, models, and views.
+**Makes changes easier** – If you need to change how a page works, you can usually update the controller without changing the entire webpage.
 
-class CompanyController extends Controller
-{
-    public function home()
-    {
-        return view('pages.home');
-    }
-
-    public function about()
-    {
-        return view('pages.about');
-    }
-
-    public function services()
-    {
-        return view('pages.services');
-    }
-
-    public function contact()
-    {
-        return view('pages.contact');
-    }
-}
-```
-
-### Explanation
+### Controller Methods
 
 - **`CompanyController extends Controller`** – Inherits from Laravel's base Controller class, gaining access to helper methods
 - **`public function home()`** – Each method is called when its corresponding route is matched
@@ -191,7 +157,22 @@ class CompanyController extends Controller
 
 ## Blade Templating Engine
 
-### Master Layout: `resources/views/layouts/app.blade.php`
+**Blade Layouts**
+
+Blade layouts are reusable templates that provide the common structure of multiple pages. For example, a layout can contain the navigation bar, footer, CSS, and the main content area. Other pages can then use this layout instead of repeating the same HTML code.
+
+**Blade Components**
+
+Blade components are reusable parts of a webpage, such as a navigation bar, button, card, or footer. They help keep the code organized because you can create the component once and use it on different pages.
+
+**@extends** is used when a Blade page wants to use an existing layout.
+
+**@section** is used to provide content for a section defined in the layout.
+
+**@yield** creates a placeholder in the layout where content from a child Blade page can be inserted.
+
+**@include** is used to insert another Blade file into the current page. It is useful for reusable sections such as a navbar or footer.
+
 
 The master layout defines the overall HTML structure that all pages share:
 
@@ -213,58 +194,21 @@ The master layout defines the overall HTML structure that all pages share:
 </body>
 </html>
 ```
-
-### Key Blade Directives Used
-
-| Directive | Purpose |
-|-----------|---------|
-| `@extends('layouts.app')` | Tells a page to inherit from the master layout |
-| `@section('title', '...')` | Defines content for a named section (title) |
-| `@section('content')` / `@endsection` | Defines the main content block |
-| `@yield('content')` | Outputs the content from a child section |
-| `@include('components.navbar')` | Includes a reusable component |
-| `{{ $variable }}` | Echoes escaped data |
-| `@if / @endif` | Conditional rendering |
-| `@foreach / @endforeach` | Looping |
-
-### Why Reusable Layouts?
-
-- **DRY Principle** – Don't Repeat Yourself. Navigation and footer code exist in one place
-- **Consistency** – Every page automatically gets the same navigation, footer, and styling
-- **Maintainability** – Changing the navbar in one file updates it across all pages
+`layout.png`
+`layout2.png`
+`layout3.png`
 
 ---
 
-## Folder Structure
+## Laravel Folder Structure
 
-```
-week03-company-profile/
-├── app/
-│   └── Http/
-│       └── Controllers/
-│           └── CompanyController.php
-├── resources/
-│   └── views/
-│       ├── layouts/
-│       │   └── app.blade.php
-│       ├── components/
-│       │   ├── navbar.blade.php
-│       │   └── footer.blade.php
-│       └── pages/
-│           ├── home.blade.php
-│           ├── about.blade.php
-│           ├── services.blade.php
-│           └── contact.blade.php
-├── routes/
-│   └── web.php
-├── public/
-│   └── build/          # Compiled assets (Vite)
-├── screenshots/
-├── documentation/
-├── README.md
-└── ... (other Laravel boilerplate files)
-```
-
+**Purpose of the Laravel Folders**
+`app/` – Contains the main application code. This is where you usually find Controllers, Models, and other classes that handle the application's logic.
+`routes/` – Contains the application's route definitions. It tells Laravel what should happen when a user visits a specific URL, such as /, /about, or /contact.
+`resources/` – Contains files used to build the application's user interface, such as Blade views, CSS, and JavaScript source files. Blade pages are commonly stored in resources/views/.
+`public/` – Contains files that can be directly accessed by visitors' browsers, such as images, compiled CSS/JavaScript, and other public assets. This is also where Laravel's index.php entry point is located.
+`bootstrap/` – Contains files that help initialize and start the Laravel application. It also contains cached framework files generated by Laravel.
+`config/` – Contains the application's configuration files. These control settings for things such as the database, mail, application environment, and other Laravel services.
 ---
 
 ## Screenshots
@@ -274,14 +218,30 @@ Screenshots are stored in the `screenshots/` folder. The following pages and com
 | Screenshot | Description |
 |------------|-------------|
 | `home.png` | Home page with hero banner |
-| `about.png` | About page with history and team |
-| `services.png` | Services page with 6 service cards |
-| `contact.png` | Contact page with form and map |
+| `home2.png` | Home page about us |
+| `home3.png` | Home page what we do |
+| `home4.png` | Home page ready to build something great? |    
+| `about.png` | About page our story |
+| `about2.png` | About page our history |
+| `about3.png` | About page our mission, vision and core values |
+| `about4.png` | About page our team |
+| `about5.png` | About page want to be part our story? |
+| `services.png` | Services page our services |
+| `services2.png` | Services page with 4 services|
+| `services3.png` | Services page with 2 services |
+| `services4.png` | Services page our process |
+| `services5.png` | Services page not sure which service you need? |
+| `contact.png` | Contact page get in touch |
+| `contact2.png` | Contact page send us a message |
+| `contact3.png` | Contact page find us here |
+| `contact4.png` | Contact page FAQ |
 | `navbar.png` | Navigation bar |
 | `footer.png` | Footer component |
-| `routes.png` | Route definitions in web.php |
+| `routes.png` | Route definitions |
 | `controller.png` | CompanyController |
 | `layout.png` | Blade layout structure |
+| `layout2.png` | Blade layout structure 2 |
+| `layout3.png` | Blade layout structure 3 |
 
 ---
 
@@ -344,6 +304,10 @@ The same MVC architecture that powers this four-page company profile website is 
 Moving forward, I feel confident building more complex Laravel applications. The MVC pattern is no longer an abstract concept — it's a practical tool I've used and understood through real code.
 
 ---
+
+## Architecture Diagram
+
+`architecturediagram.png`
 
 ## References
 
