@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusTech — Laravel Request Flow Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot {
+      width: 12px; height: 12px; background: #22d3ee;
+      border-radius: 50%; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle {
+      color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem;
+    }
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem; border: 1px solid #1e293b;
+      padding: 1.5rem; overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 900px; display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem; margin-top: 2rem;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 0.75rem; border: 1px solid #1e293b;
+      padding: 1.25rem;
+    }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber { background: #fbbf24; }
+    .card-dot.rose { background: #fb7185; }
+    .card h3 { font-size: 0.875rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; }
+    .card li { margin-bottom: 0.375rem; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>NexusTech — Laravel Request Flow Architecture</h1>
+      </div>
+      <p class="subtitle">MVC request lifecycle: Browser → Route → Controller → View → Response</p>
+    </div>
+
+    <!-- Main Diagram -->
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 780">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee" />
+          </marker>
+          <marker id="arrowhead-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#34d399" />
+          </marker>
+          <marker id="arrowhead-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24" />
+          </marker>
+          <marker id="arrowhead-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa" />
+          </marker>
+          <marker id="arrowhead-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+          <!-- Gradient for the application boundary -->
+          <linearGradient id="app-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(6, 78, 59, 0.08)" />
+            <stop offset="100%" stop-color="rgba(6, 78, 59, 0.02)" />
+          </linearGradient>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- ================================================================ -->
+        <!-- STEP LABELS on the left                                          -->
+        <!-- ================================================================ -->
+        <text x="20" y="100" fill="#64748b" font-size="8" font-weight="600">①</text>
+        <text x="20" y="240" fill="#64748b" font-size="8" font-weight="600">②</text>
+        <text x="20" y="340" fill="#64748b" font-size="8" font-weight="600">③</text>
+        <text x="20" y="440" fill="#64748b" font-size="8" font-weight="600">④</text>
+        <text x="20" y="540" fill="#64748b" font-size="8" font-weight="600">⑤</text>
+        <text x="20" y="640" fill="#64748b" font-size="8" font-weight="600">⑥</text>
+
+        <!-- ================================================================ -->
+        <!-- APPLICATION BOUNDARY (Laravel App)                               -->
+        <!-- ================================================================ -->
+        <rect x="180" y="60" width="790" height="650" rx="12" fill="url(#app-grad)" stroke="#34d399" stroke-width="1.5" stroke-dasharray="8,4"/>
+        <text x="192" y="80" fill="#34d399" font-size="11" font-weight="600">Laravel Application</text>
+
+        <!-- ================================================================ -->
+        <!-- ① EXTERNAL: Browser / Client                                     -->
+        <!-- ================================================================ -->
+        <rect x="30" y="80" width="130" height="60" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="95" y="105" fill="white" font-size="12" font-weight="600" text-anchor="middle">Browser</text>
+        <text x="95" y="122" fill="#94a3b8" font-size="9" text-anchor="middle">GET /about</text>
+
+        <!-- Arrow: Browser → index.php -->
+        <line x1="160" y1="110" x2="218" y2="110" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead-cyan)"/>
+        <text x="189" y="104" fill="#94a3b8" font-size="8" text-anchor="middle">HTTP</text>
+
+        <!-- ================================================================ -->
+        <!-- ② ENTRY POINT: public/index.php                                  -->
+        <!-- ================================================================ -->
+        <rect x="220" y="80" width="150" height="60" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="295" y="105" fill="white" font-size="12" font-weight="600" text-anchor="middle">public/index.php</text>
+        <text x="295" y="122" fill="#fbbf24" font-size="9" text-anchor="middle">Entry Point</text>
+
+        <!-- Arrow: index.php → Kernel -->
+        <line x1="370" y1="110" x2="428" y2="110" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead-amber)"/>
+        <text x="399" y="104" fill="#94a3b8" font-size="8" text-anchor="middle">bootstrap</text>
+
+        <!-- ================================================================ -->
+        <!-- ③ HTTP KERNEL + MIDDLEWARE                                       -->
+        <!-- ================================================================ -->
+        <rect x="430" y="65" width="160" height="90" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="510" y="88" fill="white" font-size="12" font-weight="600" text-anchor="middle">HTTP Kernel</text>
+        <text x="510" y="104" fill="#94a3b8" font-size="9" text-anchor="middle">App\Http\Kernel</text>
+        <text x="510" y="120" fill="#94a3b8" font-size="8" text-anchor="middle">• Global Middleware</text>
+        <text x="510" y="134" fill="#94a3b8" font-size="8" text-anchor="middle">• Route Middleware</text>
+
+        <!-- Arrow: Kernel → Router -->
+        <line x1="470" y1="155" x2="470" y2="198" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead-emerald)"/>
+
+        <!-- ================================================================ -->
+        <!-- ④ ROUTER: routes/web.php                                         -->
+        <!-- ================================================================ -->
+        <rect x="380" y="200" width="180" height="80" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="470" y="222" fill="white" font-size="12" font-weight="600" text-anchor="middle">Router</text>
+        <text x="470" y="238" fill="#94a3b8" font-size="9" text-anchor="middle">routes/web.php</text>
+        <text x="470" y="254" fill="#34d399" font-size="8" text-anchor="middle">Route::get('/about', ...)</text>
+        <text x="470" y="268" fill="#94a3b8" font-size="8" text-anchor="middle">→ CompanyController@about</text>
+
+        <!-- Arrow: Router → Controller -->
+        <line x1="440" y1="280" x2="440" y2="328" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead-emerald)"/>
+
+        <!-- ================================================================ -->
+        <!-- ⑤ CONTROLLER: CompanyController.php                              -->
+        <!-- ================================================================ -->
+        <rect x="350" y="330" width="240" height="80" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="470" y="352" fill="white" font-size="12" font-weight="600" text-anchor="middle">Controller</text>
+        <text x="470" y="368" fill="#94a3b8" font-size="9" text-anchor="middle">App\Http\Controllers\CompanyController</text>
+        <text x="470" y="384" fill="#34d399" font-size="8" text-anchor="middle">public function about()</text>
+        <text x="470" y="398" fill="#94a3b8" font-size="8" text-anchor="middle">return view('pages.about');</text>
+
+        <!-- Arrow: Controller → View (splits into two paths) -->
+        <line x1="470" y1="410" x2="470" y2="448" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead-cyan)"/>
+        <text x="482" y="434" fill="#94a3b8" font-size="8">view()</text>
+
+        <!-- ================================================================ -->
+        <!-- ⑥ VIEW: Blade Templates                                          -->
+        <!-- ================================================================ -->
+        <rect x="350" y="450" width="240" height="100" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="470" y="472" fill="white" font-size="12" font-weight="600" text-anchor="middle">Blade View Engine</text>
+        <text x="470" y="490" fill="#94a3b8" font-size="9" text-anchor="middle">resources/views/pages/about.blade.php</text>
+
+        <!-- Layout inheritance sub-labels inside the view -->
+        <rect x="360" y="498" width="220" height="42" rx="4" fill="rgba(8, 51, 68, 0.3)" stroke="#22d3ee" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <text x="470" y="512" fill="#22d3ee" font-size="8" text-anchor="middle">@extends('layouts.app')</text>
+        <text x="470" y="526" fill="#94a3b8" font-size="8" text-anchor="middle">@include('components.navbar')</text>
+        <text x="470" y="540" fill="#94a3b8" font-size="8" text-anchor="middle">@include('components.footer')</text>
+
+        <!-- ================================================================ -->
+        <!-- COMPILED CSS/JS (Vite build)                                      -->
+        <!-- ================================================================ -->
+        <rect x="660" y="450" width="180" height="60" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="750" y="472" fill="white" font-size="11" font-weight="600" text-anchor="middle">Compiled Assets</text>
+        <text x="750" y="490" fill="#94a3b8" font-size="9" text-anchor="middle">public/build/</text>
+        <text x="750" y="504" fill="#22d3ee" font-size="8" text-anchor="middle">@vite(['resources/css/app.css'])</text>
+
+        <!-- Arrow: View → Vite assets -->
+        <line x1="590" y1="480" x2="658" y2="480" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="624" y="474" fill="#94a3b8" font-size="8">@vite</text>
+
+        <!-- ================================================================ -->
+        <!-- RESPONSE FLOW (right side going back up)                          -->
+        <!-- ================================================================ -->
+        <!-- View → Response -->
+        <path d="M 590 500 L 780 500 L 780 380 L 780 300 L 780 200 L 780 110 L 220 110 L 160 110" 
+              fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowhead-amber)"/>
+        <text x="790" y="370" fill="#fbbf24" font-size="9" font-weight="600">Response: HTML</text>
+        <text x="790" y="385" fill="#94a3b8" font-size="8">200 OK</text>
+        <text x="790" y="398" fill="#94a3b8" font-size="8">~26KB rendered</text>
+
+        <!-- ================================================================ -->
+        <!-- DATABASE (optional, shown as potential future flow)               -->
+        <!-- ================================================================ -->
+        <rect x="660" y="330" width="150" height="60" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="735" y="352" fill="white" font-size="11" font-weight="600" text-anchor="middle">Database</text>
+        <text x="735" y="370" fill="#94a3b8" font-size="9" text-anchor="middle">(future: Eloquent)</text>
+
+        <!-- Dashed arrow: Controller → Database -->
+        <line x1="590" y1="370" x2="658" y2="370" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowhead-violet)"/>
+        <text x="624" y="364" fill="#94a3b8" font-size="8">Model</text>
+
+        <!-- ================================================================ -->
+        <!-- LEGEND                                                           -->
+        <!-- ================================================================ -->
+        <g transform="translate(700, 575)">
+          <text x="0" y="0" fill="white" font-size="10" font-weight="600">Legend</text>
+          
+          <rect x="0" y="12" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+          <text x="22" y="20" fill="#94a3b8" font-size="8">Frontend / View</text>
+          
+          <rect x="0" y="28" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+          <text x="22" y="36" fill="#94a3b8" font-size="8">Backend / Kernel / Router / Controller</text>
+          
+          <rect x="0" y="44" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+          <text x="22" y="52" fill="#94a3b8" font-size="8">Entry Point / Response</text>
+          
+          <rect x="0" y="60" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+          <text x="22" y="68" fill="#94a3b8" font-size="8">Database (future)</text>
+
+          <line x1="0" y1="84" x2="16" y2="84" stroke="#fb7185" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="22" y="88" fill="#94a3b8" font-size="8">Potential / Future Flow</text>
+
+          <line x1="0" y1="100" x2="16" y2="100" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="22" y="104" fill="#94a3b8" font-size="8">Response Path</text>
+
+          <rect x="0" y="114" width="16" height="10" rx="4" fill="transparent" stroke="#34d399" stroke-width="1.5" stroke-dasharray="8,4"/>
+          <text x="22" y="122" fill="#94a3b8" font-size="8">Laravel Application Boundary</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Request Lifecycle (6 Steps)</h3>
+        </div>
+        <ul>
+          <li>• ① Browser sends HTTP GET request</li>
+          <li>• ② public/index.php bootstraps Laravel</li>
+          <li>• ③ HTTP Kernel runs middleware stack</li>
+          <li>• ④ Router matches URL in web.php</li>
+          <li>• ⑤ Controller executes business logic</li>
+          <li>• ⑥ Blade renders view → HTML response</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>MVC Architecture</h3>
+        </div>
+        <ul>
+          <li>• <strong>Model:</strong> Data + business logic (Eloquent)</li>
+          <li>• <strong>View:</strong> Blade templates (presentation)</li>
+          <li>• <strong>Controller:</strong> Request handler (glue)</li>
+          <li>• <strong>Routes:</strong> URL → Controller mapping</li>
+          <li>• Each layer has a single responsibility</li>
+          <li>• Changes in one layer don't affect others</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>Project Details</h3>
+        </div>
+        <ul>
+          <li>• <strong>Project:</strong> NexusTech Solutions</li>
+          <li>• <strong>Framework:</strong> Laravel 12</li>
+          <li>• <strong>CSS:</strong> Tailwind CSS v4 + Vite</li>
+          <li>• <strong>Pages:</strong> Home, About, Services, Contact</li>
+          <li>• <strong>Routes:</strong> 4 named routes → 1 controller</li>
+          <li>• <strong>Components:</strong> Navbar, Footer (reusable)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">
+      NexusTech Solutions • Laravel 12 • MVC Architecture Diagram • 2026
+    </p>
+  </div>
+</body>
+</html>
