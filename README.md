@@ -194,14 +194,15 @@ The master layout defines the overall HTML structure that all pages share:
 </body>
 </html>
 ```
-`layout.png`
-`layout2.png`
-`layout3.png`
+![Layout](screenshots/layout.png.png)
+![Layout](screenshots/layout2.png.png)
+![Layout](screenshots/layout3.png.png)
 
 ---
 ## Laravel Folder Structure
 
 **Purpose of the Laravel Folders**
+
 `app/` – Contains the main application code. This is where you usually find Controllers, Models, and other classes that handle the application's logic.
 `routes/` – Contains the application's route definitions. It tells Laravel what should happen when a user visits a specific URL, such as /, /about, or /contact.
 `resources/` – Contains files used to build the application's user interface, such as Blade views, CSS, and JavaScript source files. Blade pages are commonly stored in resources/views/.
