@@ -99,7 +99,7 @@ Client (Browser)
 
 ## Laravel Routing
 
-`routesweb.png`
+![Routeweb](screenshots/routesweb.png)
 
 **What is Routing?**
 
