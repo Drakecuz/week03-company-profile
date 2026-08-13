@@ -99,7 +99,7 @@ Client (Browser)
 
 ## Laravel Routing
 
-![Routeweb](screenshots/routesweb.png)
+![Routeweb](screenshots/routesweb.png.png)
 
 **What is Routing?**
 
@@ -133,7 +133,7 @@ A GET request is used when a user wants to retrieve or view information from a w
 
 ## Controllers
 
-![Controllers](screenshots/Controllers.png)
+![Controllers](screenshots/Controllers.png.png)
 
 **Purpose of Controllers**
 
@@ -216,31 +216,31 @@ Screenshots are stored in the `screenshots/` folder. The following pages and com
 
 | Screenshot | Description |
 |------------|-------------|
-| `home.png` | Home page with hero banner |
-| `home2.png` | Home page about us |
-| `home3.png` | Home page what we do |
-| `home4.png` | Home page ready to build something great? |    
-| `about.png` | About page our story |
-| `about2.png` | About page our history |
-| `about3.png` | About page our mission, vision and core values |
-| `about4.png` | About page our team |
-| `about5.png` | About page want to be part our story? |
-| `services.png` | Services page our services |
-| `services2.png` | Services page with 4 services|
-| `services3.png` | Services page with 2 services |
-| `services4.png` | Services page our process |
-| `services5.png` | Services page not sure which service you need? |
-| `contact.png` | Contact page get in touch |
-| `contact2.png` | Contact page send us a message |
-| `contact3.png` | Contact page find us here |
-| `contact4.png` | Contact page FAQ |
-| `navbar.png` | Navigation bar |
-| `footer.png` | Footer component |
-| `routes.png` | Route definitions |
-| `controller.png` | CompanyController |
-| `layout.png` | Blade layout structure |
-| `layout2.png` | Blade layout structure 2 |
-| `layout3.png` | Blade layout structure 3 |
+| `home.png.png` | Home page with hero banner |
+| `home2.png.png` | Home page about us |
+| `home3.png.png` | Home page what we do |
+| `home4.png.png` | Home page ready to build something great? |    
+| `about.png.png` | About page our story |
+| `about2.png.png` | About page our history |
+| `about3.png.png` | About page our mission, vision and core values |
+| `about4.png.png` | About page our team |
+| `about5.png.png` | About page want to be part our story? |
+| `services.png.png` | Services page our services |
+| `services2.png.png` | Services page with 4 services|
+| `services3.png.png` | Services page with 2 services |
+| `services4.png.png` | Services page our process |
+| `services5.png.png` | Services page not sure which service you need? |
+| `contact.png.png` | Contact page get in touch |
+| `contact2.png.png` | Contact page send us a message |
+| `contact3.png.png` | Contact page find us here |
+| `contact4.png.png` | Contact page FAQ |
+| `navbar.png.png` | Navigation bar |
+| `footer.png.png` | Footer component |
+| `routes.png.png` | Route definitions |
+| `controller.png.png` | CompanyController |
+| `layout.png.png` | Blade layout structure |
+| `layout2.png.png` | Blade layout structure 2 |
+| `layout3.png.png` | Blade layout structure 3 |
 
 ---
 
@@ -306,7 +306,7 @@ Moving forward, I feel confident building more complex Laravel applications. The
 
 ## Architecture Diagram
 
-![ArchitecturedDiagram](screenshots/architecturediagram.png)
+![ArchitecturedDiagram](screenshots/architecturediagram.png.png)
 
 ## References
 
