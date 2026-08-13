@@ -67,11 +67,17 @@ MVC (Model-View-Controller) is a software architectural pattern that separates a
 Laravel uses the MVC (Model-View-Controller) architecture to keep different parts of an application organized. Each part has its own responsibility: Models handle data, Views handle what the user sees, and Controllers handle the application's logic and connect the Models and Views. This makes Laravel applications easier to develop and manage.
 
 ### Advantages of MVC in Software Development
+
 **Better organization** – Separates the application's data, design, and logic.
+
 **Easier to maintain** – Changes in one part of the application are less likely to affect the others.
+
 **Code reuse** – Developers can reuse models, controllers, and views when needed.
+
 **Easier teamwork** – Different developers can work on different parts of the application at the same time.
+
 **Easier debugging** – Since the code is separated into different sections, it is easier to find and fix problems.
+
 **Scalable** – The structure makes it easier to add new features as the application grows.
 
 ### Request Flow Diagram
