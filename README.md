@@ -146,10 +146,15 @@ A GET request is used when a user wants to retrieve or view information from a w
 Controllers are used to handle what happens when a user interacts with a Laravel website. They receive the request from a route, process what is needed, and then return the correct page or response. For example, the CompanyController can tell Laravel which page to show when a user visits a certain URL.
 
 **Benefits of Controllers**
+
 **Keeps the code organized** – It separates the application logic from the page design.
+
 **Makes the project easier to understand** – Related functions can be grouped together in one controller.
+
 **Saves time** – Instead of writing the same logic repeatedly, controller methods can be reused.
+
 **Connects different parts of Laravel** – Controllers can work with routes, models, and views.
+
 **Makes changes easier** – If you need to change how a page works, you can usually update the controller without changing the entire webpage.
 
 ### Controller Methods
